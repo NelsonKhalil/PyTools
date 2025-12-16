@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.nelli.pytools.scenes.MainController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <SplitPane VBox.vgrow="ALWAYS" maxHeight="Infinity">
+        <!-- Sidebar -->
+        <VBox fx:id="sidebar" minWidth="0.0" maxWidth="300.0">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets left="5.0" right="5.0"/>
+                </padding>
+                <Label text="Scripts" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button prefWidth="30" prefHeight="30" onAction="#openScriptsFolder">
+                    <graphic>
+                        <SVGPath content="M10 4H4c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2V8c0-1.1-0.9-2-2-2h-8l-2-2z">
+                            <fill>
+                                <Color fx:value="ffffa0"/>
+                            </fill>
+                        </SVGPath>
+                    </graphic>
+                </Button>
+                <Button prefWidth="30" prefHeight="30" onAction="#reloadScriptsList">
+                    <graphic>
+                        <SVGPath content="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 3.31-2.69 6-6 6s-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8c0-4.42-3.58-8-8-8z">
+                            <fill>
+                                <Color fx:value="a0ffa0"/>
+                            </fill>
+                        </SVGPath>
+                    </graphic>
+                </Button>
+            </HBox>
+            <Region prefHeight="10.0"/>
+            <SplitPane VBox.vgrow="ALWAYS">
+                <ListView fx:id="scriptList" VBox.vgrow="ALWAYS" maxHeight="Infinity">
+                    <!--- Tool labels dynamically added -->
+                </ListView>
+            </SplitPane>
+            <TextField fx:id="scriptSearch" promptText="Search..."/>
+        </VBox>
+
+        <!-- Main area -->
+        <ScrollPane fitToWidth="true">
+            <VBox fx:id="mainArea" spacing="10.0" minWidth="400.0">
+                <padding>
+                    <Insets top="10.0" right="10.0" bottom="10.0" left="10.0" />
+                </padding>
+
+                <Label fx:id="scriptTitle" style="-fx-font-weight: bold;">...</Label>
+                <Label fx:id="scriptDescription" prefWidth="400.0" wrapText="true">...</Label>
+                <HBox spacing="10.0">
+                    <Button fx:id="runButton" onAction="#runScript" text="Run Script" style="-fx-text-fill: #a0a0ff"/>
+                </HBox>
+                <FlowPane fx:id="inputArea" hgap="10" vgap="10" style="-fx-background-color: #262626; -fx-padding: 10 10 10 10;">
+                    <!--- Input fields dynamically added -->
+                </FlowPane>
+                <TextArea fx:id="outputArea" prefHeight="300.0" editable="false"/>
+                <Region prefHeight="50.0"/>
+                <Label style="-fx-font-weight: bold;">Code</Label>
+                <TextArea fx:id="codeArea" prefHeight="300.0" editable="false"/>
+            </VBox>
+        </ScrollPane>
+    </SplitPane>
+</VBox>

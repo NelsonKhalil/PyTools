@@ -1,0 +1,18 @@
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox alignment="CENTER" spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.nelli.pytools.scenes.MissingPythonController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+    <Label style="-fx-font-size: 30px; -fx-text-fill: #ff0000;">Python is not installed!</Label>
+    <Label>Please install it at: https://python.org</Label>
+    <HBox alignment="CENTER" spacing="10">
+        <Button onAction="#openDownload">Open Download Link</Button>
+        <Button onAction="#closeProgram">Close Program</Button>
+    </HBox>
+</VBox>
